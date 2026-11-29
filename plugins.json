@@ -1,8 +1,9 @@
 {
-  "plugin_config_version": 11,
-  "release_date": "2026-11-27",
+  "plugin_config_version": 12,
+  "release_date": "2026-11-29",
   "min_app_version": "1.0.0",
   "release_notes": [
+    "Added KAnipm Extractor v1.0.0: Ani.pm streaming plugin with Settlar HTTP/2 proxy, softsub/hardsub, and Beta multi-audio HLS support",
     "Updated KAnikoto Extractor to v1.0.3: prioritizes highest-resolution streams and filters thumbnail, chapter, and duplicate .m3u8 subtitle tracks",
     "Updated KReanime Extractor to v1.0.2: fixed FlixCloud WASM branch execution and filtered non-subtitle track entries",
     "Updated KOpenSubtitle to v1.0.5: added ASS/SSA cue timing support for auto-sync/runtime checks and MAL air-date matching",
@@ -137,6 +138,32 @@
         "Fixed series & TV-show metadata, search aliases, season selection, and outlier/duplicate episode handling",
         "Added OK.ru, Google Drive, PlayHydrax, p.php wrapper unwrapping, and retired Archive.org mirror fallback",
         "Prioritized 1080p Blogger streams (itag=37 > itag=22) and highest-resolution Abyss streams through the local proxy"
+      ]
+    },
+    {
+      "id": "kanipm",
+      "name": "KAnipm Extractor",
+      "packageName": "com.kanime.plugin.kanipm",
+      "providerAuthority": "com.kanime.plugin.kanipm.provider",
+      "pluginType": "video",
+      "version": "1.0.0",
+      "versionCode": 1,
+      "author": "KAnime Official",
+      "description": "High-speed anime streaming plugin for Ani.pm with Settlar softsub/hardsub extraction and multi-audio Beta HLS support through a built-in HTTP/2 local proxy.",
+      "capabilities": [
+        "HLS 1080p FHD",
+        "Softsub & Hardsub",
+        "Sub & Dub",
+        "Multi-Server"
+      ],
+      "sourceUrl": "https://anipm.pk",
+      "apkFileName": "kanipm-plugin.apk",
+      "apkDownloadUrl": "https://github.com/Jubiar01/kanime-plugin/raw/refs/heads/main/kanipm-plugin-release.apk",
+      "apkSize": "253 KB",
+      "isDefault": false,
+      "changelog": [
+        "Initial KAnipm Extractor release for Ani.pm",
+        "Supports Settlar softsub/hardsub extraction via built-in HTTP/2 loopback proxy and Beta multi-audio HLS fallback"
       ]
     }
   ]
