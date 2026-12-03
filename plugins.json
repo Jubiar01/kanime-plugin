@@ -161,7 +161,7 @@
       "sourceUrl": "https://anipm.pk",
       "apkFileName": "kanipm-plugin.apk",
       "apkDownloadUrl": "https://github.com/Jubiar01/kanime-plugin/raw/refs/heads/main/kanipm-plugin-release.apk",
-      "apkSize": "254 KB",
+      "apkSize": "255 KB",
       "isDefault": false,
       "changelog": [
         "Fixed AnipmProxyServer evicting 2160p/1440p manifest entries (causing 404 on 4K switch) when loading long audio/1080p segment playlists",
