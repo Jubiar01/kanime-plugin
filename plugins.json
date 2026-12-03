@@ -1,14 +1,14 @@
 {
-  "plugin_config_version": 12,
-  "release_date": "2026-11-29",
+  "plugin_config_version": 13,
+  "release_date": "2026-12-03",
   "min_app_version": "1.0.0",
   "release_notes": [
-    "Added KAnipm Extractor v1.0.0: Ani.pm streaming plugin with Settlar HTTP/2 proxy, softsub/hardsub, and Beta multi-audio HLS support",
-    "Updated KAnikoto Extractor to v1.0.3: prioritizes highest-resolution streams and filters thumbnail, chapter, and duplicate .m3u8 subtitle tracks",
-    "Updated KReanime Extractor to v1.0.2: fixed FlixCloud WASM branch execution and filtered non-subtitle track entries",
-    "Updated KOpenSubtitle to v1.0.5: added ASS/SSA cue timing support for auto-sync/runtime checks and MAL air-date matching",
-    "Updated KAnimeHeaven Extractor to v1.0.2: ranks multi-source MP4 streams for soft-sub and highest resolution",
-    "Updated Anime Revival Extractor to v1.0.11: fixed multi-season/TV show parsing, added OK.ru/Drive/Hydrax & Archive.org fallback, and prioritized 1080p Blogger & Abyss streams"
+    "Updated KAnipm Extractor to v1.0.2: fixed proxy manifest-ID eviction (404) when switching to 2160p/1440p on long episodes, removed hardcoded 1080p label on Settlar Softsub, and scored adaptive 1440p/2160p streams",
+    "Updated KAnikoto Extractor to v1.0.4: added 1440p (QHD/2K) & 2160p (4K/UHD) source recognition and URL resolution-token extraction across multi-server streams",
+    "Updated KReanime Extractor to v1.0.4: added #EXT-X-MAP initialization segment resolution and extended proxy timeouts (45s) in FlixProxyServer for 1440p/2160p HLS playback",
+    "Updated KAnimeHeaven Extractor to v1.0.3: expanded 2160p/4K/UHD & 1440p/QHD/2K matching for multi-source soft-subbed MP4 streams",
+    "Updated Anime Revival Extractor to v1.0.12: added Abyss 2160p & 1440p server entries reporting actual matched labels, OK.ru quad/ultra ranking, and Blogger 1440p/2160p itags",
+    "Kept KOpenSubtitle at v1.0.5 (no changes needed)"
   ],
   "plugins": [
     {
@@ -17,24 +17,24 @@
       "packageName": "com.kanime.plugin.kanikoto",
       "providerAuthority": "com.kanime.plugin.kanikoto.provider",
       "pluginType": "video",
-      "version": "1.0.3",
-      "versionCode": 4,
+      "version": "1.0.4",
+      "versionCode": 5,
       "author": "KAnime Official",
-      "description": "Official online streaming plugin for Anikoto with MegaPlay AES decryption and multi-server HLS streams.",
+      "description": "Official online streaming plugin for Anikoto with MegaPlay AES decryption and multi-server HLS streams up to 4K.",
       "capabilities": [
-        "HLS 1080p FHD",
+        "HLS up to 4K (2160p)",
         "MegaPlay AES-256",
         "Sub & Dub"
       ],
       "sourceUrl": "https://anikototv.bz",
       "apkFileName": "kanikoto-plugin.apk",
       "apkDownloadUrl": "https://github.com/Jubiar01/kanime-plugin/raw/refs/heads/main/kanikoto-plugin-release.apk",
-      "apkSize": "149 KB",
+      "apkSize": "150 KB",
       "isDefault": true,
       "changelog": [
-        "Filtered thumbnail/chapter tracks and duplicate .m3u8 subtitle playlists so player captions load cleanly",
-        "Prioritized highest-resolution streams across Vidstream, MegaPlay, and MegaCloud extraction",
-        "Ordered multi-server choices by expected stream quality priority"
+        "Added 1440p (QHD/2K) and 2160p (4K/UHD) quality detection alongside 1080p default adaptive HLS playback",
+        "Added explicit URL resolution-token matching in selectBestSourceFile across MP4 and HLS feeds",
+        "Preserved thumbnail/chapter subtitle filtering and Vidstream, MegaCloud, and HD server quality priority"
       ]
     },
     {
@@ -43,12 +43,12 @@
       "packageName": "com.kanime.plugin.kreanime",
       "providerAuthority": "com.kanime.plugin.kreanime.provider",
       "pluginType": "video",
-      "version": "1.0.2",
-      "versionCode": 3,
+      "version": "1.0.4",
+      "versionCode": 5,
       "author": "KAnime Official",
-      "description": "High-speed anime streaming plugin for ReAnime with rotating WASM-based FlixCloud AES-256 decryption and multi-server HLS streams.",
+      "description": "High-speed anime streaming plugin for ReAnime with rotating WASM-based FlixCloud AES-256 decryption and multi-server HLS streams up to 4K.",
       "capabilities": [
-        "HLS 1080p FHD",
+        "HLS up to 4K (2160p)",
         "FlixCloud Decryption",
         "Sub & Dub",
         "Multi-Server"
@@ -59,9 +59,10 @@
       "apkSize": "57 KB",
       "isDefault": false,
       "changelog": [
-        "Filtered non-subtitle thumbnail/chapter entries and normalized track labels",
-        "Fixed FlixCloud WASM VM branch (br / br_if) execution crash and missing i32 opcode support",
-        "Added Base64 fallback handling across key derivation and local manifest proxy playback"
+        "Extended FlixProxyServer socket and upstream read timeouts (45s) for large 1440p/2160p HLS segments",
+        "Resolved relative #EXT-X-MAP initialization segment URIs in FlixProxyServer for 1440p and 2160p fMP4 HLS playback",
+        "Preserved master playlist RESOLUTION variants so the player defaults to 1080p and exposes 1440p/2160p tracks when available",
+        "Retained FlixCloud WASM decryption fixes and subtitle track filtering"
       ]
     },
     {
@@ -70,12 +71,12 @@
       "packageName": "com.kanime.plugin.kanimeheaven",
       "providerAuthority": "com.kanime.plugin.kanimeheaven.provider",
       "pluginType": "video",
-      "version": "1.0.2",
-      "versionCode": 3,
+      "version": "1.0.3",
+      "versionCode": 4,
       "author": "KAnime Official",
       "description": "Direct high-speed MP4 anime streaming plugin for AnimeHeaven with session-aware gate extraction.",
       "capabilities": [
-        "Direct MP4",
+        "Direct MP4 (up to 4K)",
         "Fast Search",
         "Soft Sub Control"
       ],
@@ -85,7 +86,8 @@
       "apkSize": "145 KB",
       "isDefault": false,
       "changelog": [
-        "Ranked multi-source video elements to prefer soft-subbed MP4s and the highest available resolution"
+        "Expanded 2160p (4K/UHD) and 1440p (QHD/2K) matching across multi-source MP4 elements",
+        "Preserved soft-sub prioritization ahead of hard-sub streams"
       ]
     },
     {
@@ -120,13 +122,13 @@
       "packageName": "com.kanime.plugin.kanimarevival",
       "providerAuthority": "com.kanime.plugin.kanimarevival.provider",
       "pluginType": "video",
-      "version": "1.0.11",
-      "versionCode": 12,
+      "version": "1.0.12",
+      "versionCode": 13,
       "author": "Anime Revival",
-      "description": "Tagalog-dubbed anime streaming plugin for Anime Revival supporting series, multi-season shows, and multi-host MP4 playback through a built-in local stream proxy.",
+      "description": "Tagalog-dubbed anime streaming plugin for Anime Revival supporting series, multi-season shows, and multi-host MP4 playback up to 4K through a built-in local stream proxy.",
       "capabilities": [
         "Tagalog Dub",
-        "Up to 1080p MP4",
+        "Up to 2160p (4K) MP4",
         "Blogger, Abyss & Multi-Host"
       ],
       "sourceUrl": "https://animerevival.xyz",
@@ -135,9 +137,9 @@
       "apkSize": "362 KB",
       "isDefault": false,
       "changelog": [
-        "Fixed series & TV-show metadata, search aliases, season selection, and outlier/duplicate episode handling",
-        "Added OK.ru, Google Drive, PlayHydrax, p.php wrapper unwrapping, and retired Archive.org mirror fallback",
-        "Prioritized 1080p Blogger streams (itag=37 > itag=22) and highest-resolution Abyss streams through the local proxy"
+        "Exposed Abyss 2160p and 1440p options alongside 1080p default and reported the actual resolved source resolution label",
+        "Added OK.ru 2160p (ultra) and 1440p (quad) quality ranking and high-resolution Blogger itags (266/313/315, 264/271/308, 38)",
+        "Preserved series/season parsing, Google Drive, PlayHydrax, p.php unwrapping, and Archive.org fallback"
       ]
     },
     {
@@ -146,12 +148,12 @@
       "packageName": "com.kanime.plugin.kanipm",
       "providerAuthority": "com.kanime.plugin.kanipm.provider",
       "pluginType": "video",
-      "version": "1.0.0",
-      "versionCode": 1,
+      "version": "1.0.2",
+      "versionCode": 3,
       "author": "KAnime Official",
-      "description": "High-speed anime streaming plugin for Ani.pm with Settlar softsub/hardsub extraction and multi-audio Beta HLS support through a built-in HTTP/2 local proxy.",
+      "description": "High-speed anime streaming plugin for Ani.pm with Settlar softsub/hardsub extraction (1080p default, 1440p & 2160p support) and multi-audio Beta HLS support through a built-in HTTP/2 local proxy.",
       "capabilities": [
-        "HLS 1080p FHD",
+        "HLS 1080p / 1440p / 2160p",
         "Softsub & Hardsub",
         "Sub & Dub",
         "Multi-Server"
@@ -159,11 +161,12 @@
       "sourceUrl": "https://anipm.pk",
       "apkFileName": "kanipm-plugin.apk",
       "apkDownloadUrl": "https://github.com/Jubiar01/kanime-plugin/raw/refs/heads/main/kanipm-plugin-release.apk",
-      "apkSize": "253 KB",
+      "apkSize": "254 KB",
       "isDefault": false,
       "changelog": [
-        "Initial KAnipm Extractor release for Ani.pm",
-        "Supports Settlar softsub/hardsub extraction via built-in HTTP/2 loopback proxy and Beta multi-audio HLS fallback"
+        "Fixed AnipmProxyServer evicting 2160p/1440p manifest entries (causing 404 on 4K switch) when loading long audio/1080p segment playlists",
+        "Increased proxy socket read timeouts (60s) and segment streaming buffer size (64 KB) for high-bitrate 2160p/1440p chunks",
+        "Removed hardcoded 1080p suffix from Settlar Softsub and added Settlar variant quality scoring for 2160p > 1440p > 1080p streams"
       ]
     }
   ]
