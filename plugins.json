@@ -3,7 +3,7 @@
   "release_date": "2026-12-03",
   "min_app_version": "1.0.0",
   "release_notes": [
-    "Updated KAnikoto Extractor to v1.0.5: added built-in AnikotoProxyServer & dynamic MegaPlay payload decryption to strip fake PNG headers (252-byte prefixes), unwrap disguised segment extensions/MIME types, decrypt /segment/<token> manifests, and prevent ExoPlayer ERROR_CODE_PARSING_CONTAINER_MALFORMED",
+    "Updated KAnikoto Extractor to v1.0.6: fixed MegaPlay/VidTube JS IV extraction when literals contain quotes (resolving HTTP 502 / ERROR_CODE_IO_BAD_HTTP_STATUS), added AnikotoProxyServer for disguised segments and 252-byte PNG headers, and fixed container MIME handling",
     "Updated KAnipm Extractor to v1.0.2: fixed proxy manifest-ID eviction (404) when switching to 2160p/1440p on long episodes, removed hardcoded 1080p label on Settlar Softsub, and scored adaptive 1440p/2160p streams",
     "Updated KReanime Extractor to v1.0.4: added #EXT-X-MAP initialization segment resolution and extended proxy timeouts (45s) in FlixProxyServer for 1440p/2160p HLS playback",
     "Updated KAnimeHeaven Extractor to v1.0.3: expanded 2160p/4K/UHD & 1440p/QHD/2K matching for multi-source soft-subbed MP4 streams",
@@ -17,8 +17,8 @@
       "packageName": "com.kanime.plugin.kanikoto",
       "providerAuthority": "com.kanime.plugin.kanikoto.provider",
       "pluginType": "video",
-      "version": "1.0.5",
-      "versionCode": 6,
+      "version": "1.0.6",
+      "versionCode": 7,
       "author": "KAnime Official",
       "description": "Official online streaming plugin for Anikoto with encrypted MegaPlay/VidTube resolution, local container-normalizing HLS proxy, and multi-server streams up to 4K.",
       "capabilities": [
@@ -29,12 +29,12 @@
       "sourceUrl": "https://anikototv.bz",
       "apkFileName": "kanikoto-plugin.apk",
       "apkDownloadUrl": "https://github.com/Jubiar01/kanime-plugin/raw/refs/heads/main/kanikoto-plugin-release.apk",
-      "apkSize": "165 KB",
+      "apkSize": "172 KB",
       "isDefault": true,
       "changelog": [
-        "Added AnikotoProxyServer loopback HLS proxy to strip prepended PNG headers (e.g. 252-byte CDN prefixes), normalize disguised segment extensions/MIME types to video/mp2t, and reject HTML error responses",
-        "Added encrypted MegaPlay/VidTube payload & /segment/<token> decryption plus getSourcesNew and check_domain.json failover support in both public and local plugin builds",
-        "Fixed container type inference (.mp4 vs .m3u8) and removed broken parked domain rewrites so ExoPlayer no longer hits ERROR_CODE_PARSING_CONTAINER_MALFORMED"
+        "Fixed dynamic SOURCE_ENC_IV literal parsing when JS strings contain apostrophes/quotes and rejected malformed decrypted URLs (fixes HTTP 502 / ERROR_CODE_IO_BAD_HTTP_STATUS)",
+        "Added AnikotoProxyServer loopback HLS proxy to strip prepended PNG headers (252-byte CDN prefixes), normalize disguised segment extensions/MIME types to video/mp2t, and decrypt /segment/<token> manifests",
+        "Added gzip magic-byte safe decompression, container type inference (.mp4 vs .m3u8), and check_domain.json failover support in both public and local plugin builds"
       ]
     },
     {
