@@ -1,10 +1,10 @@
 {
-  "plugin_config_version": 14,
+  "plugin_config_version": 15,
   "release_date": "2026-12-03",
   "min_app_version": "1.0.0",
   "release_notes": [
     "Added KPahenime Extractor v1.0.0: Pahenime streaming plugin with multi-audio/resolution metadata extraction and image-wrapped HLS/fMP4 proxy playback",
-    "Updated KAnikoto Extractor to v1.0.6: fixed MegaPlay/VidTube JS IV extraction, AnikotoProxyServer transient retries & dead-DNS fallback guard, and Kiwi Stream mapper handling",
+    "Updated KAnikoto Extractor to v1.0.11: fixed MegaPlay/VidTube JS IV extraction, AnikotoProxyServer transient retries & dead-DNS fallback guard, and Kiwi Stream mapper handling",
     "Updated KAnipm Extractor to v1.0.2: fixed proxy manifest-ID eviction (404) when switching to 2160p/1440p on long episodes, removed hardcoded 1080p label on Settlar Softsub, scored adaptive 1440p/2160p streams, and fixed TitleMatcher final-series episode resolution",
     "Updated KReanime Extractor to v1.0.4: added #EXT-X-MAP initialization segment resolution and extended proxy timeouts (45s) in FlixProxyServer for 1440p/2160p HLS playback",
     "Updated KAnimeHeaven Extractor to v1.0.3: expanded 2160p/4K/UHD & 1440p/QHD/2K matching for multi-source soft-subbed MP4 streams",
