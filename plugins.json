@@ -18,8 +18,8 @@
       "packageName": "com.kanime.plugin.kanikoto",
       "providerAuthority": "com.kanime.plugin.kanikoto.provider",
       "pluginType": "video",
-      "version": "1.0.6",
-      "versionCode": 7,
+      "version": "1.0.7",
+      "versionCode": 8,
       "author": "KAnime Official",
       "description": "Official online streaming plugin for Anikoto with encrypted MegaPlay/VidTube resolution, local container-normalizing HLS proxy, and multi-server streams up to 4K.",
       "capabilities": [
