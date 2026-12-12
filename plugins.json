@@ -18,8 +18,8 @@
       "packageName": "com.kanime.plugin.kanikoto",
       "providerAuthority": "com.kanime.plugin.kanikoto.provider",
       "pluginType": "video",
-      "version": "1.0.7",
-      "versionCode": 8,
+      "version": "1.0.11",
+      "versionCode": 12,
       "author": "KAnime Official",
       "description": "Official online streaming plugin for Anikoto with encrypted MegaPlay/VidTube resolution, local container-normalizing HLS proxy, and multi-server streams up to 4K.",
       "capabilities": [
@@ -33,10 +33,12 @@
       "apkSize": "172 KB",
       "isDefault": true,
       "changelog": [
-        "Fixed dynamic SOURCE_ENC_IV literal parsing when JS strings contain apostrophes/quotes and rejected malformed decrypted URLs (fixes HTTP 502 / ERROR_CODE_IO_BAD_HTTP_STATUS)",
-        "Added AnikotoProxyServer loopback HLS proxy to strip prepended PNG headers (252-byte CDN prefixes), normalize disguised segment extensions/MIME types to video/mp2t, and decrypt /segment/<token> manifests",
-        "Added gzip magic-byte safe decompression, container type inference (.mp4 vs .m3u8), and check_domain.json failover support in both public and local plugin builds"
-      ]
+  "Fixed Vidstream-1 and Vidstream-2 playback failures affecting both Sub and Dub streams",
+  "Added automatic backup CDN recovery when video segments return HTTP 403 Forbidden or become unavailable",
+  "Improved HLS segment resolution across CDN servers with different file extensions while preserving the selected episode, audio track, and video quality",
+  "Improved stream URL detection, CDN token refresh, and adaptive Referer/Origin header handling",
+  "Improved playback stability and seeking reliability with cached backup playlist resolution"
+]
     },
     {
       "id": "kreanime",
